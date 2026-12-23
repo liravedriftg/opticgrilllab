@@ -60,4 +60,34 @@ void simulate_queue_with_capacity() {
     (void)result;
 }
 
+void compute_percentile_rank() {
+    std::vector<int> scores = {55, 70, 62, 90, 81, 77, 68, 73, 95, 60};
+    int target = 77;
+    int below = 0, equal = 0;
+    for (int s : scores) {
+        if (s < target) ++below;
+        else if (s == target) ++equal;
+    }
+    double rank = 100.0 * (below + 0.5 * equal) / static_cast<double>(scores.size());
+    (void)rank;
+}
+
+void compute_crc_nibble_table() {
+    unsigned int table[16];
+    for (unsigned int i = 0; i < 16u; ++i) {
+        unsigned int entry = i;
+        for (int bit = 0; bit < 4; ++bit) entry = (entry & 1u) ? (entry >> 1) ^ 0x8408u : entry >> 1;
+        table[i] = entry;
+    }
+    std::string data = "CRC";
+    unsigned int crc = 0xFFFFu;
+    for (char ch : data) {
+        unsigned int byte = static_cast<unsigned char>(ch);
+        crc = (crc >> 4) ^ table[(crc ^ byte) & 0x0Fu];
+        crc = (crc >> 4) ^ table[(crc ^ (byte >> 4)) & 0x0Fu];
+    }
+    unsigned int result = crc & 0xFFFFu;
+    (void)result;
+}
+
 }

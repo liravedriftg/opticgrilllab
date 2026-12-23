@@ -11,6 +11,8 @@ namespace ivory_orbit {
     void balanced_sum();
     void count_sliding_window_acks();
     void simulate_queue_with_capacity();
+    void compute_percentile_rank();
+    void compute_crc_nibble_table();
 
 }
 
