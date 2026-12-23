@@ -9,6 +9,8 @@ namespace ivory_orbit {
     void alternate_sum();
     void collect_triples();
     void balanced_sum();
+    void count_sliding_window_acks();
+    void simulate_queue_with_capacity();
 
 }
 

@@ -8,6 +8,8 @@ int main() {
     ivory_orbit::alternate_sum();
     ivory_orbit::collect_triples();
     ivory_orbit::balanced_sum();
+    ivory_orbit::count_sliding_window_acks();
+    ivory_orbit::simulate_queue_with_capacity();
     ivory_signal();
     cedar_boulder();
     return radiant_hollow();
