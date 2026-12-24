@@ -94,4 +94,33 @@ void deinterleave_morton_x() {
     (void)result;
 }
 
+void compute_crc_nibble_table() {
+    unsigned int table[16];
+    for (unsigned int i = 0; i < 16u; ++i) {
+        unsigned int entry = i;
+        for (int bit = 0; bit < 4; ++bit) entry = (entry & 1u) ? (entry >> 1) ^ 0x8408u : entry >> 1;
+        table[i] = entry;
+    }
+    std::string data = "CRC";
+    unsigned int crc = 0xFFFFu;
+    for (char ch : data) {
+        unsigned int byte = static_cast<unsigned char>(ch);
+        crc = (crc >> 4) ^ table[(crc ^ byte) & 0x0Fu];
+        crc = (crc >> 4) ^ table[(crc ^ (byte >> 4)) & 0x0Fu];
+    }
+    unsigned int result = crc & 0xFFFFu;
+    (void)result;
+}
+
+void generate_jacobsthal_lucas() {
+    long long a = 2, b = 1;
+    std::vector<long long> seq = {a, b};
+    for (int i = 2; i <= 25; ++i) {
+        seq.push_back(seq.back() + 2 * seq[seq.size() - 2]);
+    }
+    long long sum = 0;
+    for (long long v : seq) sum += v;
+    (void)sum;
+}
+
 }
