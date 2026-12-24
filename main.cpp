@@ -12,6 +12,8 @@ int main() {
     ivory_orbit::simulate_queue_with_capacity();
     ivory_orbit::compute_percentile_rank();
     ivory_orbit::compute_crc_nibble_table();
+    ivory_orbit::interleave_morton_2d();
+    ivory_orbit::deinterleave_morton_x();
     ivory_signal();
     cedar_boulder();
     return radiant_hollow();

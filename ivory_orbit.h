@@ -13,6 +13,8 @@ namespace ivory_orbit {
     void simulate_queue_with_capacity();
     void compute_percentile_rank();
     void compute_crc_nibble_table();
+    void interleave_morton_2d();
+    void deinterleave_morton_x();
 
 }
 

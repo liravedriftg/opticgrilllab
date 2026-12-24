@@ -90,4 +90,26 @@ void compute_crc_nibble_table() {
     (void)result;
 }
 
+void interleave_morton_2d() {
+    unsigned int x = 5u;
+    unsigned int y = 9u;
+    unsigned int code = 0u;
+    for (unsigned int bit = 0; bit < 8u; ++bit) {
+        code |= ((x >> bit) & 1u) << (2u * bit);
+        code |= ((y >> bit) & 1u) << (2u * bit + 1u);
+    }
+    unsigned int result = code;
+    (void)result;
+}
+
+void deinterleave_morton_x() {
+    unsigned int code = 0x5A3Cu;
+    unsigned int x = 0u;
+    for (unsigned int bit = 0; bit < 16u; ++bit) {
+        x |= ((code >> (2u * bit)) & 1u) << bit;
+    }
+    unsigned int result = x;
+    (void)result;
+}
+
 }
