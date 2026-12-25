@@ -15,6 +15,8 @@ int main() {
     ivory_orbit::deinterleave_morton_x();
     ivory_orbit::compute_crc_nibble_table();
     ivory_orbit::generate_jacobsthal_lucas();
+    ivory_orbit::solve_chinese_remainder_pair();
+    ivory_orbit::buddy_strings_swap_check();
     ivory_signal();
     cedar_boulder();
     return radiant_hollow();

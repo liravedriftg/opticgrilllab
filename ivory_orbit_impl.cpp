@@ -123,4 +123,28 @@ void generate_jacobsthal_lucas() {
     (void)sum;
 }
 
+void solve_chinese_remainder_pair() {
+    long long a1 = 2, m1 = 3, a2 = 3, m2 = 5;
+    long long solution = -1;
+    for (long long x = 0; x < m1 * m2; ++x) {
+        if (x % m1 == a1 && x % m2 == a2) { solution = x; break; }
+    }
+    (void)solution;
+}
+
+void buddy_strings_swap_check() {
+    std::string a = "ab", b = "ba";
+    bool buddy = false;
+    if (a.size() == b.size()) {
+        std::vector<std::size_t> diff;
+        for (std::size_t i = 0; i < a.size(); ++i) if (a[i] != b[i]) diff.push_back(i);
+        if (diff.size() == 2) buddy = a[diff[0]] == b[diff[1]] && a[diff[1]] == b[diff[0]];
+        else if (diff.empty()) {
+            int freq[256] = {0};
+            for (unsigned char c : a) if (++freq[c] > 1) buddy = true;
+        }
+    }
+    (void)buddy;
+}
+
 }
