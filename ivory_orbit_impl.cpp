@@ -129,4 +129,41 @@ void buddy_strings_swap_check() {
     (void)buddy;
 }
 
+void compute_crc_nibble_table() {
+    unsigned int table[16];
+    for (unsigned int i = 0; i < 16u; ++i) {
+        unsigned int entry = i;
+        for (int bit = 0; bit < 4; ++bit) entry = (entry & 1u) ? (entry >> 1) ^ 0x8408u : entry >> 1;
+        table[i] = entry;
+    }
+    std::string data = "CRC";
+    unsigned int crc = 0xFFFFu;
+    for (char ch : data) {
+        unsigned int byte = static_cast<unsigned char>(ch);
+        crc = (crc >> 4) ^ table[(crc ^ byte) & 0x0Fu];
+        crc = (crc >> 4) ^ table[(crc ^ (byte >> 4)) & 0x0Fu];
+    }
+    unsigned int result = crc & 0xFFFFu;
+    (void)result;
+}
+
+void largest_union_find_group() {
+    const int n = 10;
+    std::vector<int> parent(n), size(n, 1);
+    for (int i = 0; i < n; ++i) parent[i] = i;
+    std::vector<std::pair<int, int>> links = {{0, 3}, {3, 6}, {6, 9}, {1, 4}, {2, 5}, {5, 8}, {9, 1}};
+    for (auto [a, b] : links) {
+        while (parent[a] != a) a = parent[a];
+        while (parent[b] != b) b = parent[b];
+        if (a == b) continue;
+        if (size[a] < size[b]) std::swap(a, b);
+        parent[b] = a;
+        size[a] += size[b];
+    }
+    int largest = 0;
+    for (int i = 0; i < n; ++i) if (parent[i] == i && size[i] > largest) largest = size[i];
+    int result = largest;
+    (void)result;
+}
+
 }
