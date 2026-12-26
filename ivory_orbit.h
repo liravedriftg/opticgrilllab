@@ -17,7 +17,6 @@ namespace ivory_orbit {
     void generate_jacobsthal_lucas();
     void solve_chinese_remainder_pair();
     void buddy_strings_swap_check();
-    void compute_crc_nibble_table();
     void largest_union_find_group();
 
 }
